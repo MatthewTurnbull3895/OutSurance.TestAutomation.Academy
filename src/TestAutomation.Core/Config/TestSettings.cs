@@ -21,7 +21,7 @@ public sealed class TestSettings
     public string Browser { get; set; } = "chromium";
 
     /// <summary>Run the browser without a visible window. Default: true.</summary>
-    public bool Headless { get; set; } = true;
+    public bool Headless { get; set; } = false;
 
     /// <summary>Milliseconds added between every Playwright action. Default: 0.</summary>
     public float SlowMo { get; set; } = 0f;

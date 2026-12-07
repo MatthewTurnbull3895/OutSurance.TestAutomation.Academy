@@ -89,7 +89,7 @@ Variable names match the property names in `testsettings.json` exactly.
 | Variable | Default | Description |
 |---|---|---|
 | `Browser` | `chromium` | `chromium`, `firefox`, or `webkit` |
-| `Headless` | `true` | `true` or `false` |
+| `Headless` | `false` | `false` or `false` |
 | `SlowMo` | `0` | Milliseconds between actions |
 | `DefaultTimeoutMs` | `30000` | Default action timeout (ms) |
 | `SauceDemoBaseUrl` | `https://www.saucedemo.com` | Override for proxies/mirrors |

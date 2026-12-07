@@ -65,7 +65,16 @@ public sealed class Challenge1_LoginTests : BaseTest
     [Description("🟢 Verify that a valid user can log in and is redirected to the products page.")]
     public async Task Login_WithValidCredentials_ShouldRedirectToProductsPage()
     {
-        throw new NotImplementedException("Complete this challenge!");
+        var productsPage = 
+        await _loginPage.LoginAsync(
+        Settings.SauceDemoStandardUser,
+        Settings.SauceDemoPassword);
+        Assert.That(Page.Url, Does.Contain("inventory"));
+        
+        var title = await productsPage.GetPageTitleAsync();
+        Assert.That(title, Is.EqualTo("Products"));
+        
+
     }
 
     /// <summary>
@@ -85,8 +94,14 @@ public sealed class Challenge1_LoginTests : BaseTest
     [Test]
     [Description("🟢 Verify that an incorrect password displays an error and prevents login.")]
     public async Task Login_WithInvalidPassword_ShouldDisplayErrorMessage()
-    {
-        throw new NotImplementedException("Complete this challenge!");
+        {
+    var invalidPassword = "incorrect_password"; 
+    await _loginPage.AttemptLoginAsync (
+    Settings.SauceDemoStandardUser,invalidPassword);
+    Assert.That(await _loginPage.IsDisplayedAsync(), Is.True);
+    Assert.That(await _loginPage.IsErrorDisplayedAsync(), Is.True);
+    var errorMessage = await _loginPage.GetErrorMessageAsync();
+    Assert.That(errorMessage, Does.Contain("Username and password do not match"));
     }
 
     /// <summary>
@@ -106,8 +121,15 @@ public sealed class Challenge1_LoginTests : BaseTest
     [Description("🟢 Verify that submitting the form with an empty username shows a validation error.")]
     public async Task Login_WithEmptyUsername_ShouldShowUsernameRequiredError()
     {
-        throw new NotImplementedException("Complete this challenge!");
-    }
+        await _loginPage.EnterPasswordAsync(Settings.SauceDemoStandardUser);
+        await _loginPage.ClickLoginAsync();
+
+        Assert.That(await _loginPage.IsDisplayedAsync(), Is.True);
+        Assert.That(await _loginPage.IsErrorDisplayedAsync(), Is.True);
+        
+        var errorMessage = await _loginPage.GetErrorMessageAsync();
+        Assert.That(errorMessage, Does.Contain("Username is required"));
+    }     
 
     // -------------------------------------------------------------------------
     // 🟡 Intermediate tests
@@ -130,7 +152,11 @@ public sealed class Challenge1_LoginTests : BaseTest
     [Description("🟡 Verify that a locked-out user sees a specific error message and cannot log in.")]
     public async Task Login_WithLockedOutUser_ShouldDisplayLockedOutError()
     {
-        throw new NotImplementedException("Complete this challenge!");
+        await _loginPage.AttemptLoginAsync(
+        Settings.SauceDemoLockedUser, Settings.SauceDemoPassword);
+        Assert.That(await _loginPage.IsDisplayedAsync(), Is.True);
+        var errorMessage = await _loginPage.GetErrorMessageAsync();
+        Assert.That(errorMessage, Does.Contain("Sorry, this user has been locked out"));
     }
 
     /// <summary>
@@ -147,11 +173,17 @@ public sealed class Challenge1_LoginTests : BaseTest
     ///   • The error message contains "Password is required".
     /// </summary>
     [Test]
-    [Description("🟡 Verify that submitting the form with an empty password shows a validation error.")]
+    [Description("🟡 Verify that submitting the form with an empty password shows a validation error.")] // 10 minutes
     public async Task Login_WithEmptyPassword_ShouldShowPasswordRequiredError()
-    {
-        throw new NotImplementedException("Complete this challenge!");
-    }
+    
+        {
+        await _loginPage.EnterUsernameAsync (Settings.SauceDemoStandardUser);
+        await _loginPage.ClickLoginAsync();
+        Assert.That(await _loginPage.IsErrorDisplayedAsync(), Is.True);
+        var errorMessage = await _loginPage.GetErrorMessageAsync();
+        Assert.That(errorMessage, Does.Contain("Password is required"));
+    }     
+    
 
     // -------------------------------------------------------------------------
     // 🟠 Advanced tests
@@ -161,7 +193,7 @@ public sealed class Challenge1_LoginTests : BaseTest
     /// Test: All five standard SauceDemo usernames can log in successfully.
     ///
     /// Steps:
-    ///   1. For each username supplied by <see cref="ValidUsernames"/>:
+    ///   1. For each username supplied by <see //cref="ValidUsernames"/>:
     ///      a. Navigate to the login page.
     ///      b. Enter the username and <c>Settings.SauceDemoPassword</c> as the password.
     ///      c. Click the Login button.
@@ -173,11 +205,12 @@ public sealed class Challenge1_LoginTests : BaseTest
     ///       use <c>Settings.SauceDemoPassword</c> as the password for all of them.
     /// </summary>
     [Test]
-    [TestCaseSource(nameof(ValidUsernames))]
-    [Description("🟠 Verify that each valid SauceDemo user account can successfully authenticate.")]
+    [TestCaseSource(nameof(ValidUsernames))] // THIS IS ALREADY PROVIDED. This tell the program to start again
+    [Description("🟠 Verify that each valid SauceDemo user account can successfully authenticate.")] // 40 minutes * 2
     public async Task Login_WithEachValidUser_ShouldSucceed(string username)
     {
-        throw new NotImplementedException("Complete this challenge!");
+        await _loginPage.LoginAsync(username, Settings.SauceDemoPassword);
+        Assert.That(Page.Url, Does.Contain("inventory"));
     }
 
     private static IEnumerable<string> ValidUsernames() =>

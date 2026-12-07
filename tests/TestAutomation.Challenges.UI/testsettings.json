@@ -1,7 +1,7 @@
 {
   "Browser": "chromium",
-  "Headless": true,
-  "SlowMo": 0,
+  "Headless": false,
+  "SlowMo": 1000,
   "DefaultTimeoutMs": 30000,
 
   "SauceDemoBaseUrl": "https://www.saucedemo.com",
