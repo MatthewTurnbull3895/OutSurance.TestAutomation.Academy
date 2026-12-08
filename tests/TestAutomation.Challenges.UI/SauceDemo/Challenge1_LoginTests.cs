@@ -73,8 +73,6 @@ public sealed class Challenge1_LoginTests : BaseTest
         
         var title = await productsPage.GetPageTitleAsync();
         Assert.That(title, Is.EqualTo("Products"));
-        
-
     }
 
     /// <summary>
